@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership Assessment — Property & Facility Management</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f7f4ef;
+  --bg2: #ede9e1;
+  --ink: #1c1a17;
+  --ink2: #4a4640;
+  --ink3: #8a8278;
+  --accent: #2b4c3f;
+  --accent2: #3d6b5a;
+  --accent-light: #eaf1ee;
+  --gold: #b8924a;
+  --gold-light: #f5e9d5;
+  --red: #8b2e2e;
+  --red-light: #f5e8e8;
+  --amber: #9b6e1a;
+  --amber-light: #faf0dc;
+  --border: #d8d0c4;
+  --border2: #c8bfb0;
+  --shadow: rgba(28,26,23,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Outfit', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Subtle texture */
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23b8924a' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+}
+
+.wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px 100px;
+  position: relative;
+  z-index: 1;
+}
+
+/* ── INTRO PAGE ── */
+#intro-page { animation: fadeIn 0.7s ease both; }
+
+.masthead {
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0 28px;
+  margin-bottom: 48px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.masthead-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.masthead-meta {
+  font-size: 12px;
+  color: var(--ink3);
+  letter-spacing: 0.5px;
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
+  align-items: start;
+  margin-bottom: 56px;
+}
+
+@media(max-width:680px){ .intro-grid { grid-template-columns:1fr; gap:32px; } }
+
+.intro-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.5px;
+  color: var(--ink);
+}
+
+.intro-headline em {
+  font-style: italic;
+  color: var(--accent);
+}
+
+.intro-sub {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.75;
+  margin-top: 20px;
+}
+
+.framework-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fw-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 18px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.fw-item:hover {
+  border-color: var(--accent2);
+  box-shadow: 0 2px 12px var(--shadow);
+}
+
+.fw-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-top: 6px;
+  flex-shrink: 0;
+}
+
+.fw-name {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.fw-desc {
+  font-size: 12px;
+  color: var(--ink3);
+  line-height: 1.5;
+}
+
+.competency-overview {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+@media(max-width:480px){ .competency-overview { grid-template-columns:1fr; } }
+
+.comp-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.comp-card::before {
+  content: '';
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+  background: var(--accent);
+  border-radius: 0 2px 2px 0;
+}
+
+.comp-icon { font-size: 22px; margin-bottom: 8px; }
+.comp-name { font-size: 14px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+.comp-qs { font-size: 12px; color: var(--ink3); }
+.comp-framework { font-size: 11px; color: var(--accent); font-weight: 500; margin-top: 4px; letter-spacing: 0.3px; }
+
+.start-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent);
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  padding: 16px 40px;
+  border-radius: 6px;
+  border: none;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.3px;
+}
+
+.start-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+.start-btn::after { content: '→'; font-size: 16px; }
+
+.disclaimer {
+  margin-top: 16px;
+  font-size: 12px;
+  color: var(--ink3);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+/* ── QUIZ PAGE ── */
+#quiz-page { display:none; animation: fadeIn 0.6s ease both; }
+
+.quiz-topbar {
+  position: sticky;
+  top: 0;
+  background: rgba(247,244,239,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  margin-bottom: 40px;
+  z-index: 100;
+}
+
+.topbar-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.topbar-label {
+  font-size: 12px;
+  color: var(--ink3);
+  white-space: nowrap;
+  min-width: 80px;
+}
+
+.topbar-track {
+  flex: 1;
+  height: 4px;
+  background: var(--bg2);
+  border-radius: 100px;
+  overflow: hidden;
+}
+
+.topbar-fill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 100px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  width: 0%;
+}
+
+.topbar-pct {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  min-width: 32px;
+  text-align: right;
+}
+
+/* Section divider */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 48px 0 28px;
+}
+
+.section-divider:first-of-type { margin-top: 0; }
+
+.sd-line { flex:1; height:1px; background:var(--border); }
+
+.sd-inner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  padding: 8px 18px;
+}
+
+.sd-icon { font-size: 16px; }
+.sd-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+.sd-sub { font-size: 11px; color: var(--ink3); }
+.sd-framework {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-light);
+  padding: 2px 8px;
+  border-radius: 100px;
+}
+
+/* Question card */
+.q-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 16px;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.q-card:hover { box-shadow: 0 4px 20px var(--shadow); }
+.q-card.answered { border-color: var(--accent2); }
+
+.q-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.q-num {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink3);
+}
+
+.q-tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.q-tag {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  text-transform: uppercase;
+}
+
+.tag-theory {
+  background: var(--gold-light);
+  color: var(--gold);
+  border: 1px solid #e8d0a0;
+}
+
+.tag-scenario {
+  background: var(--accent-light);
+  color: var(--accent);
+  border: 1px solid #b8d4c8;
+}
+
+/* Scenario box */
+.scenario-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--gold);
+  border-radius: 0 8px 8px 0;
+  padding: 16px 20px;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.scenario-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.scenario-text {
+  font-size: 13.5px;
+  color: var(--ink2);
+  line-height: 1.7;
+}
+
+.scenario-detail {
+  font-size: 12px;
+  color: var(--ink3);
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  line-height: 1.6;
+}
+
+/* Framework hint */
+.fw-hint {
+  background: var(--accent-light);
+  border: 1px solid #b8d4c8;
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 12px;
+  color: var(--accent);
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.fw-hint-icon { font-size: 14px; flex-shrink:0; margin-top:1px; }
+.fw-hint-text { line-height:1.5; }
+.fw-hint strong { font-weight:600; }
+
+/* Question text */
+.q-text {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--ink);
+  line-height: 1.6;
+  margin-bottom: 22px;
+}
+
+/* Options */
+.options { display:flex; flex-direction:column; gap:8px; }
+
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 18px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  background: var(--bg);
+}
+
+.opt:hover {
+  border-color: var(--accent2);
+  background: var(--accent-light);
+}
+
+.opt.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  box-shadow: 0 0 0 3px rgba(43,76,63,0.07);
+}
+
+.opt input { display:none; }
+
+.opt-radio {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid var(--border2);
+  flex-shrink: 0;
+  margin-top: 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.18s;
+}
+
+.opt.selected .opt-radio {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.opt.selected .opt-radio::after {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: white;
+}
+
+.opt-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: var(--ink3);
+  flex-shrink: 0;
+  margin-top: 2px;
+  width: 16px;
+}
+
+.opt.selected .opt-label { color: var(--accent); }
+
+.opt-body { flex:1; }
+
+.opt-text {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.55;
+}
+
+.opt.selected .opt-text { color: var(--ink); }
+
+.opt-rationale {
+  display: none;
+  font-size: 12px;
+  color: var(--ink3);
+  margin-top: 6px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+/* Submit */
+.submit-wrap {
+  margin-top: 56px;
+  text-align: center;
+  padding: 40px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+.submit-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.submit-sub { font-size: 14px; color: var(--ink3); margin-bottom: 24px; }
+
+.warn-msg {
+  display:none;
+  background: var(--red-light);
+  border: 1px solid #e8c0c0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: var(--red);
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.submit-btn {
+  background: var(--accent);
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  border: none;
+  padding: 16px 48px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.3px;
+}
+
+.submit-btn:hover { background: var(--accent2); transform: translateY(-1px); }
+
+/* ── RESULTS PAGE ── */
+#results-page { display:none; animation: fadeIn 0.7s ease both; }
+
+.results-masthead {
+  border-bottom: 1px solid var(--border);
+  padding: 36px 0 28px;
+  margin-bottom: 40px;
+}
+
+.results-top {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: start;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 40px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+@media(max-width:600px){ .results-top { grid-template-columns:1fr; gap:24px; } }
+
+.results-top::before {
+  content:'';
+  position:absolute;
+  top:0; left:0; right:0;
+  height:4px;
+  background: linear-gradient(90deg, var(--accent), var(--gold));
+}
+
+.rt-verdict {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  padding: 6px 14px;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.vd-pass { background: #e6f5ee; border: 1px solid #9fd4b8; color: #1d6640; }
+.vd-consider { background: var(--amber-light); border: 1px solid #e8c888; color: var(--amber); }
+.vd-develop { background: var(--red-light); border: 1px solid #e8c0c0; color: var(--red); }
+
+.rt-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.rt-summary {
+  font-size: 14px;
+  color: var(--ink2);
+  line-height: 1.75;
+  max-width: 500px;
+}
+
+.score-ring-wrap { text-align: center; }
+
+.score-circle {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: conic-gradient(var(--accent) 0%, var(--bg2) 0%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0 auto 10px;
+}
+
+.score-circle::before {
+  content:'';
+  position:absolute;
+  inset:12px;
+  border-radius:50%;
+  background:white;
+}
+
+.score-num {
+  position: relative;
+  z-index: 1;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1;
+}
+
+.score-denom {
+  font-size: 16px;
+  color: var(--ink3);
+  font-family: 'Outfit', sans-serif;
+}
+
+.score-label { font-size: 12px; color: var(--ink3); }
+
+/* Competency breakdown */
+.breakdown-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+@media(max-width:600px){ .breakdown-grid { grid-template-columns:1fr; } }
+
+.bd-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 24px;
+}
+
+.bd-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.bd-title-wrap { flex:1; }
+.bd-icon { font-size: 18px; margin-bottom: 4px; }
+.bd-name { font-size: 14px; font-weight: 600; color: var(--ink); }
+.bd-framework { font-size: 11px; color: var(--ink3); margin-top: 2px; }
+
+.bd-score {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height:1;
+}
+
+.bd-score span { font-size:14px; color:var(--ink3); font-family:'Outfit',sans-serif; font-weight:400; }
+
+.bd-track {
+  height: 6px;
+  background: var(--bg2);
+  border-radius: 100px;
+  overflow:hidden;
+  margin-bottom: 10px;
+}
+
+.bd-fill {
+  height:100%;
+  border-radius:100px;
+  width:0%;
+  transition: width 1s cubic-bezier(0.4,0,0.2,1) 0.4s;
+}
+
+.fill-strong { background: var(--accent); }
+.fill-mid { background: var(--gold); }
+.fill-weak { background: var(--red); }
+
+.bd-level {
+  display: inline-flex;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 100px;
+  margin-bottom: 10px;
+}
+
+.lvl-strong { background: #e6f5ee; color: #1d6640; }
+.lvl-mid { background: var(--amber-light); color: var(--amber); }
+.lvl-weak { background: var(--red-light); color: var(--red); }
+
+.bd-feedback { font-size: 12.5px; color: var(--ink2); line-height: 1.65; }
+
+/* Development plan */
+.devplan {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.devplan-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.devplan-sub { font-size: 13px; color: var(--ink3); margin-bottom: 28px; }
+
+.dev-section { margin-bottom: 24px; }
+.dev-section:last-child { margin-bottom:0; }
+
+.dev-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--ink3);
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.dev-item {
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--bg2);
+}
+
+.dev-item:last-child { border-bottom:none; }
+
+.dev-marker {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:13px;
+  flex-shrink:0;
+  margin-top:2px;
+}
+
+.marker-strength { background: #e6f5ee; }
+.marker-develop { background: var(--amber-light); }
+.marker-critical { background: var(--red-light); }
+
+.dev-content { flex:1; }
+.dev-label { font-size:13px; font-weight:600; color:var(--ink); margin-bottom:3px; }
+.dev-desc { font-size:12.5px; color:var(--ink2); line-height:1.6; }
+.dev-action { font-size:12px; color:var(--accent); margin-top:4px; font-weight:500; }
+
+/* Interview questions */
+.interview-box {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.ib-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 6px;
+}
+
+.ib-sub { font-size:13px; color:var(--ink3); margin-bottom:24px; }
+
+.iq-item {
+  display:flex;
+  gap:14px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.iq-item:last-child { border-bottom:none; }
+
+.iq-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size:22px;
+  font-weight:700;
+  color:var(--border2);
+  flex-shrink:0;
+  width:28px;
+  line-height:1;
+  margin-top:2px;
+}
+
+.iq-content {}
+.iq-q { font-size:14px; font-weight:500; color:var(--ink); margin-bottom:3px; line-height:1.5; }
+.iq-focus { font-size:12px; color:var(--ink3); }
+.iq-focus span { color:var(--accent); font-weight:600; }
+
+/* Retry */
+.retry-area { text-align:center; padding-top:8px; }
+
+.retry-btn {
+  background: transparent;
+  color: var(--accent);
+  font-family: 'Outfit', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1.5px solid var(--border2);
+  padding: 12px 32px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.retry-btn:hover { border-color: var(--accent); background: var(--accent-light); }
+
+/* ── ACTION BAR (Print / PDF) ── */
+.action-bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 10px 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--border2);
+  cursor: pointer;
+  transition: all 0.18s;
+  letter-spacing: 0.2px;
+}
+
+.action-btn-print {
+  background: white;
+  color: var(--ink2);
+}
+.action-btn-print:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-light);
+}
+
+.action-btn-pdf {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+}
+.action-btn-pdf:hover {
+  background: #1e3a2f;
+  border-color: #1e3a2f;
+}
+
+.action-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+/* Toast notification */
+.toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  background: var(--ink);
+  color: white;
+  font-family: 'Outfit', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 12px 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+  z-index: 9999;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+}
+.toast.show { opacity:1; transform:translateY(0); }
+
+/* ── PRINT STYLES ── */
+@media print {
+  /* Hide everything except results */
+  body::before { display:none; }
+  #intro-page, #quiz-page, .action-bar, .retry-area { display:none !important; }
+  #results-page { display:block !important; }
+
+  body {
+    background: white;
+    font-size: 11pt;
+    color: #000;
+  }
+
+  .wrap {
+    max-width: 100%;
+    padding: 0;
+  }
+
+  /* Force white backgrounds, remove shadows */
+  .results-top, .bd-card, .devplan, .interview-box {
+    box-shadow: none !important;
+    border: 1px solid #ccc !important;
+    break-inside: avoid;
+  }
+
+  /* Keep top accent bar */
+  .results-top::before { background: #2b4c3f !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+
+  /* Breakdown grid → single column to save width */
+  .breakdown-grid { grid-template-columns: 1fr 1fr; }
+
+  /* Fill bars — force color print */
+  .bd-fill, .topbar-fill {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .fill-strong { background: #2b4c3f !important; }
+  .fill-mid    { background: #b8924a !important; }
+  .fill-weak   { background: #8b2e2e !important; }
+
+  /* Verdict badges */
+  .vd-pass, .vd-consider, .vd-develop,
+  .lvl-strong, .lvl-mid, .lvl-weak,
+  .bd-level, .rt-verdict, .q-tag,
+  .dev-marker, .fw-hint {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Score ring */
+  .score-circle {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Page breaks */
+  .bd-card { break-inside: avoid; }
+  .devplan  { break-before: auto; }
+  .interview-box { break-before: auto; }
+
+  /* Sticky topbar off */
+  .quiz-topbar { position: static !important; }
+
+  /* Masthead */
+  .masthead {
+    border-bottom: 2px solid #2b4c3f !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Print footer */
+  .print-footer {
+    display: block !important;
+    margin-top: 32px;
+    padding-top: 12px;
+    border-top: 1px solid #ccc;
+    font-size: 9pt;
+    color: #888;
+    text-align: center;
+  }
+
+  @page {
+    margin: 18mm 18mm 20mm;
+    size: A4 portrait;
+  }
+}
+
+/* Print footer hidden on screen */
+.print-footer { display: none; }
+
+@keyframes fadeIn {
+  from { opacity:0; transform:translateY(16px); }
+  to { opacity:1; transform:translateY(0); }
+}
+
+@media(max-width:600px){
+  .q-card { padding:22px; }
+  .results-top { padding:28px; }
+  .action-bar { justify-content: center; }
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════ INTRO ══════════ -->
+<div class="wrap">
+<div id="intro-page">
+  <div class="masthead">
+    <div class="masthead-logo">Leadership Assessment</div>
+    <div class="masthead-meta">Property &amp; Facility Management · Team Lead Readiness</div>
+  </div>
+
+  <div class="intro-grid">
+    <div>
+      <h1 class="intro-headline">Team Lead<br><em>Readiness</em><br>Assessment</h1>
+      <p class="intro-sub">แบบประเมินความพร้อมภาวะผู้นำสำหรับตำแหน่ง Team Lead ในธุรกิจ Property Management ออกแบบโดยอิงกรอบวิชาการที่ได้รับการยอมรับในระดับสากล พร้อมสถานการณ์จาก Retail Mall &amp; Office Building Management</p>
+    </div>
+    <div>
+      <div class="framework-list">
+        <div class="fw-item">
+          <div class="fw-dot"></div>
+          <div>
+            <div class="fw-name">Situational Leadership® II — Blanchard</div>
+            <div class="fw-desc">ปรับสไตล์การนำตาม Development Level ของทีม (D1–D4 × S1–S4)</div>
+          </div>
+        </div>
+        <div class="fw-item">
+          <div class="fw-dot"></div>
+          <div>
+            <div class="fw-name">GROW Model — Whitmore</div>
+            <div class="fw-desc">กรอบการ Coaching เพื่อพัฒนาทีม (Goal, Reality, Options, Will)</div>
+          </div>
+        </div>
+        <div class="fw-item">
+          <div class="fw-dot"></div>
+          <div>
+            <div class="fw-name">5 Dysfunctions of a Team — Lencioni</div>
+            <div class="fw-desc">วิเคราะห์และแก้ปัญหาทีมอย่างเป็นระบบ</div>
+          </div>
+        </div>
+        <div class="fw-item">
+          <div class="fw-dot"></div>
+          <div>
+            <div class="fw-name">RACI Matrix &amp; Decision Rights</div>
+            <div class="fw-desc">การกำหนดความรับผิดชอบและสิทธิ์การตัดสินใจ</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="competency-overview">
+    <div class="comp-card">
+      <div class="comp-icon">🏢</div>
+      <div class="comp-name">People &amp; Team Leadership</div>
+      <div class="comp-qs">6 สถานการณ์</div>
+      <div class="comp-framework">Situational Leadership II · 5 Dysfunctions</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">📢</div>
+      <div class="comp-name">Communication &amp; Stakeholders</div>
+      <div class="comp-qs">6 สถานการณ์</div>
+      <div class="comp-framework">Fierce Conversations · Radical Candor</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">⚖️</div>
+      <div class="comp-name">Decision Making &amp; Crisis</div>
+      <div class="comp-qs">3 สถานการณ์</div>
+      <div class="comp-framework">RACI Matrix · Risk Matrix</div>
+    </div>
+    <div class="comp-card">
+      <div class="comp-icon">🌱</div>
+      <div class="comp-name">Coaching &amp; Development</div>
+      <div class="comp-qs">5 สถานการณ์</div>
+      <div class="comp-framework">GROW Model · 70-20-10 Learning</div>
+    </div>
+  </div>
+
+  <button class="start-btn" onclick="startQuiz()">เริ่มทำแบบประเมิน</button>
+  <div class="disclaimer">
+    <span>ℹ</span>
+    <span>แบบประเมิน 20 ข้อ ใช้เวลาประมาณ 20–30 นาที · ไม่มีเฉลยถูก/ผิดแบบสมบูรณ์ แต่ประเมินจากคุณภาพการตัดสินใจ</span>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ ══════════ -->
+<div id="quiz-page">
+  <div class="quiz-topbar">
+    <div class="topbar-inner">
+      <div class="topbar-label" id="topbar-label">0 / 20 ข้อ</div>
+      <div class="topbar-track"><div class="topbar-fill" id="topbar-fill"></div></div>
+      <div class="topbar-pct" id="topbar-pct">0%</div>
+    </div>
+  </div>
+
+  <div id="quiz-body"></div>
+
+  <div class="submit-wrap">
+    <div class="submit-title">ส่งแบบประเมิน</div>
+    <p class="submit-sub">ตรวจสอบให้แน่ใจว่าตอบครบทุกข้อก่อนส่ง</p>
+    <div class="warn-msg" id="warn-msg"></div>
+    <button class="submit-btn" onclick="submitQuiz()">ส่งและดูผลการประเมิน →</button>
+  </div>
+</div>
+
+<!-- ══════════ RESULTS ══════════ -->
+<div id="results-page"></div>
+
+</div><!-- /wrap -->
+
+<script>
+/* ══════════════════════════════════════════
+   QUESTION DATA
+══════════════════════════════════════════ */
+const QUESTIONS = [
+
+  /* ─── SECTION 1: People & Team Leadership ─── */
+  {
+    id:1, comp:'people', section:'people',
+    type:'scenario',
+    tags:['Situational Leadership II'],
+    scenario: {
+      title: 'สถานการณ์: Retail Mall — ทีม Housekeeping ใหม่',
+      text: 'คุณเพิ่งได้รับแต่งตั้งเป็น Facility Team Lead ของ Retail Mall ขนาด 80,000 ตร.ม. ทีม Housekeeping 12 คน มีพนักงานเก่า 4 คน (มีทักษะสูงแต่ไม่ motivated) และพนักงานใหม่ 8 คน (กระตือรือร้นแต่ยังไม่มีทักษะ) deadline ทำความสะอาด Pre-Opening คือ 5 วัน',
+      detail: 'อ้างอิง: Situational Leadership® II — Blanchard ระบุว่า Development Level D1 (ทักษะต่ำ/แรงจูงใจสูง) ต้องการ S1:Directing ส่วน D4 (ทักษะสูง/แรงจูงใจต่ำ) ต้องการ S3:Supporting'
+    },
+    question: 'คุณควรใช้สไตล์การนำทีมอย่างไรในสถานการณ์นี้?',
+    options: [
+      { label:'A', text:'ใช้สไตล์เดียวกับทั้งทีม คือ Directing เพราะเวลาน้อยและต้องควบคุมคุณภาพ', rationale:'ละเลย Development Level ที่แตกต่างกัน' },
+      { label:'B', text:'แบ่งสไตล์ตาม Development Level: ใช้ Directing กับพนักงานใหม่ และ Supporting/Delegating กับพนักงานเก่า พร้อมให้พนักงานเก่าเป็น Section Leader', rationale:'ตรงกับหลัก Situational Leadership II ที่สุด' },
+      { label:'C', text:'มอบอิสระให้พนักงานเก่าทำตามที่ตัวเองถนัด แยกทีมใหม่ให้ทำงานต่างหาก', rationale:'แยกทีมทำให้ขาด knowledge transfer' },
+      { label:'D', text:'สั่งงานทุกอย่างผ่านหัวหน้าเก่าคนเดียว เพื่อไม่ให้ข้อมูลกระจาย', rationale:'สร้าง single point of failure' },
+    ],
+    correct:'B', points:5
+  },
+
+  {
+    id:2, comp:'people', section:'people',
+    type:'scenario',
+    tags:['5 Dysfunctions of a Team'],
+    scenario: {
+      title: 'สถานการณ์: Office Building — ทีม FM ขัดแย้ง',
+      text: 'ทีม Facility Management ของ Grade A Office Building 30 ชั้น มีปัญหาว่าสมาชิกไม่กล้าพูดความจริงในที่ประชุม ทุกคนพยักหน้าเห็นด้วยในห้องประชุม แต่พอออกมาข้างนอกกลับบ่นและไม่ทำตาม กระทบ SLA ของ Tenant',
+      detail: 'อ้างอิง: Lencioni ระบุว่า "Absence of Trust" คือ Dysfunction ระดับที่ 1 ซึ่งเป็นรากของปัญหาทั้งหมด และป้องกัน "Fear of Conflict" ที่มีประสิทธิผล'
+    },
+    question: 'ในฐานะ Team Lead คุณจะแก้ปัญหา Dysfunction นี้อย่างไร?',
+    options: [
+      { label:'A', text:'กำหนดกฎ "ในห้องประชุมต้องพูดทุกอย่าง ห้ามบ่นนอกห้อง" และแจ้งว่าจะมีการลงโทษ', rationale:'ใช้กฎบังคับไม่สร้าง Trust' },
+      { label:'B', text:'เริ่มจากตัวเองแสดง Vulnerability ก่อน (เช่น ยอมรับข้อผิดพลาดของตัวเอง) สร้างพื้นที่ปลอดภัยให้ทีมแสดงความเห็นต่าง และใช้ Structured Debate สำหรับการตัดสินใจสำคัญ', rationale:'ตรงกับ Lencioni — Trust ต้องสร้างจาก Vulnerability ของผู้นำ' },
+      { label:'C', text:'จัด Team Building นอกสถานที่เพื่อสร้างความสัมพันธ์ ก่อนค่อยแก้เรื่องงาน', rationale:'Team Building อย่างเดียวไม่แก้ Dysfunction เชิงพฤติกรรม' },
+      { label:'D', text:'สัมภาษณ์ทีมทีละคนว่ามีปัญหากับใคร แล้วย้ายคนที่สร้างปัญหา', rationale:'ไม่แก้ปัญหาที่ระบบและวัฒนธรรม' },
+    ],
+    correct:'B', points:5
+  },
+
+  {
+    id:3, comp:'people', section:'people',
+    type:'scenario',
+    tags:['Performance Management'],
+    scenario: {
+      title: 'สถานการณ์: Mall — พนักงาน Security Under-perform',
+      text: 'หัวหน้า Security Guard ของ Retail Mall มีผลงานต่ำกว่า KPI ต่อเนื่อง 2 เดือน (Incident response time เกิน SLA, CCTV monitoring coverage ต่ำกว่า 85%) แต่อยู่มา 8 ปี และรู้ระบบทุกอย่างดี เพื่อนร่วมงานชอบ',
+      detail: 'แนวคิด: การแยกระหว่าง "Will" problem กับ "Skill" problem มีวิธีจัดการที่แตกต่างกัน (Ferdinand Fournies — Coaching for Improved Work Performance)'
+    },
+    question: 'ขั้นแรกคุณควรทำอะไรก่อน?',
+    options: [
+      { label:'A', text:'ออก PIP (Performance Improvement Plan) ทันที เพื่อมีเอกสารและกำหนด timeline ชัดเจน', rationale:'PIP เหมาะกับ Will problem ที่พิสูจน์แล้ว ไม่ใช่ขั้นแรก' },
+      { label:'B', text:'คุย 1:1 เพื่อ diagnose ว่าเป็น Skill หรือ Will problem ก่อน โดยถามเชิง open-ended และวิเคราะห์ข้อมูลจริง', rationale:'การ diagnose ก่อนสำคัญ — Skill กับ Will ต้องการการแก้ไขต่างกัน' },
+      { label:'C', text:'เอาคนมาแทนในตำแหน่งนี้ทันที เพราะมีผู้สมัครใหม่ที่พร้อมกว่า', rationale:'ยังไม่มีข้อมูลเพียงพอสำหรับการตัดสินใจนี้' },
+      { label:'D', text:'ปล่อยผ่านเพราะเป็นคนเก่าและเพื่อนร่วมงานชอบ เพียงแต่ monitor ต่อไป', rationale:'กระทบ SLA และทีมระยะยาว' },
+    ],
+    correct:'B', points:5
+  },
+
+  {
+    id:4, comp:'people', section:'people',
+    type:'theory',
+    tags:['Delegation'],
+    question: 'ตาม Delegation Matrix คุณควร delegate งานประเภทใดให้ทีมก่อน เมื่อรับตำแหน่ง Team Lead ใหม่?',
+    options: [
+      { label:'A', text:'งานที่มี impact สูงและต้องใช้ทักษะเฉพาะ เพื่อพัฒนาทีมอย่างเร็ว', rationale:'ความเสี่ยงสูงเกินไปสำหรับช่วง transition' },
+      { label:'B', text:'งาน routine ที่มี SOP ชัดเจน impact ต่ำ-ปานกลาง เพื่อสร้าง competence และ confidence ก่อน', rationale:'Gradual delegation ตาม readiness ลดความเสี่ยง' },
+      { label:'C', text:'งาน strategic และ planning ทั้งหมด เพราะต้องการพัฒนา big-picture thinking', rationale:'ข้ามขั้นตอน — ทีมต้องมี operational competence ก่อน' },
+      { label:'D', text:'ไม่ delegate งานสำคัญใดๆ จนกว่าจะรู้จักทีมครบ 6 เดือน', rationale:'ช้าเกินไป กระทบ team development' },
+    ],
+    correct:'B', points:4
+  },
+
+  {
+    id:5, comp:'people', section:'people',
+    type:'scenario',
+    tags:['Accountability'],
+    scenario: {
+      title: 'สถานการณ์: Office Building — ทีมพลาด Preventive Maintenance',
+      text: 'ทีม M&E (Mechanical & Electrical) พลาด Preventive Maintenance ตามแผนประจำเดือน ทำให้ Chiller ของ Office Building หยุดทำงาน 4 ชั่วโมง Tenant รายใหญ่แจ้ง SLA breach และขอ credit',
+      detail: 'ผู้บริหารถามหาสาเหตุและผู้รับผิดชอบในที่ประชุมต่อหน้า Tenant'
+    },
+    question: 'คุณในฐานะ Team Lead จะตอบสนองต่อผู้บริหารและ Tenant อย่างไร?',
+    options: [
+      { label:'A', text:'รับผิดชอบในนามทีม อธิบาย root cause อย่างตรงไปตรงมา และ commit แผนแก้ไข พร้อม timeline ชัดเจน โดยไม่ชี้นิ้วโทษสมาชิกทีมต่อหน้า Tenant', rationale:'Accountability ที่แท้จริง — ปกป้องทีมแต่รับผิดชอบในฐานะ Lead' },
+      { label:'B', text:'อธิบายว่าเป็นความผิดของวิศวกรที่รับผิดชอบ พร้อมระบุชื่อ เพื่อความโปร่งใส', rationale:'ทำลาย Trust ในทีมและ professionalism ต่อ Tenant' },
+      { label:'C', text:'ขอเวลา 48 ชั่วโมงก่อนตอบ เพื่อรวบรวมข้อมูลครบก่อน', rationale:'Tenant ต้องการคำตอบทันที อย่างน้อยในส่วน immediate action' },
+      { label:'D', text:'ส่งต่อให้ผู้บริหารระดับสูงตอบแทน เพราะเป็นเรื่อง SLA breach', rationale:'หลีกเลี่ยงความรับผิดชอบ' },
+    ],
+    correct:'A', points:5
+  },
+
+  {
+    id:6, comp:'people', section:'people',
+    type:'scenario',
+    tags:['Managing Up'],
+    scenario: {
+      title: 'สถานการณ์: Mall — ผู้บริหารเพิ่มงาน Last Minute',
+      text: 'วันศุกร์บ่าย ผู้บริหารแจ้งให้จัด Special Cleaning สำหรับ VIP Event วันอาทิตย์ โดยไม่ผ่านการวางแผน ทีมปัจจุบันมีคนทำงาน OT อยู่แล้ว และต้องใช้ Budget นอกแผน',
+      detail: ''
+    },
+    question: 'คุณจะ manage up อย่างไรในสถานการณ์นี้?',
+    options: [
+      { label:'A', text:'รับปากทันทีโดยไม่ถามอะไร เพราะเป็นคำสั่งจากผู้บริหาร', rationale:'ไม่มีข้อมูลพอ ทำให้เสี่ยงส่งมอบงานไม่ได้' },
+      { label:'B', text:'นำเสนอ trade-off อย่างชัดเจน: "รับได้ แต่ต้องการอนุมัติ OT Budget X บาท หรือลด scope ของงาน Y เพื่อคืน resource" พร้อม option 2–3 ทาง ให้ผู้บริหารตัดสินใจ', rationale:'Managing Up ที่ดี — ไม่ปฏิเสธ แต่เสนอ trade-off ด้วยข้อมูล' },
+      { label:'C', text:'ปฏิเสธเพราะไม่ได้อยู่ในแผน และชี้แจงว่า process ควรส่งเรื่องล่วงหน้า 1 สัปดาห์', rationale:'ถูกต้องตาม process แต่ไม่ flexible กับความต้องการทางธุรกิจ' },
+      { label:'D', text:'รับปากทำ แล้วแอบตัดงาน routine อื่นทิ้งโดยไม่แจ้งใคร', rationale:'สร้างปัญหาซ่อนและขาด transparency' },
+    ],
+    correct:'B', points:5
+  },
+
+  /* ─── SECTION 2: Communication & Stakeholders ─── */
+  {
+    id:7, comp:'comm', section:'comm',
+    type:'scenario',
+    tags:['Radical Candor'],
+    scenario: {
+      title: 'สถานการณ์: Office Building — วิศวกรอาวุโสต่อต้านระบบใหม่',
+      text: 'คุณต้องการ implement CMMS (Computerized Maintenance Management System) ใหม่ใน Office Building วิศวกรอาวุโส 10 ปี ต่อต้านอย่างเปิดเผย บอกว่าระบบเก่าก็ใช้ได้ดี และแสดงท่าทีไม่ให้ความร่วมมือต่อหน้าทีม',
+      detail: 'Kim Scott (Radical Candor) แนะนำการ "Challenge Directly" ควบคู่กับ "Care Personally" เพื่อหลีกเลี่ยง Ruinous Empathy และ Obnoxious Aggression'
+    },
+    question: 'คุณจะสื่อสารกับวิศวกรอาวุโสคนนี้อย่างไร?',
+    options: [
+      { label:'A', text:'หลีกเลี่ยงการเผชิญหน้า รอให้เขาเห็นด้วยเองเมื่อเวลาผ่านไป (Ruinous Empathy)', rationale:'ปัญหาลุกลามและทีมที่เหลือสูญเสีย momentum' },
+      { label:'B', text:'สั่งตรงๆ ว่าต้องใช้ระบบใหม่ ใครไม่ทำตามจะมีผลต่อ performance review (Obnoxious Aggression)', rationale:'ได้ compliance แต่ไม่ได้ commitment — เสี่ยงสูญเสีย tacit knowledge' },
+      { label:'C', text:'คุย 1:1 ฟังความกังวลของเขาอย่างตั้งใจ ยอมรับส่วนที่เขาพูดถูก และชี้แจงเหตุผลทางธุรกิจอย่างตรงไปตรงมา พร้อมขอให้เขาเป็นส่วนหนึ่งของการ design ระบบ', rationale:'Radical Candor — Care Personally + Challenge Directly' },
+      { label:'D', text:'ขอให้ HR จัดการ เพราะเป็นเรื่องพฤติกรรม ไม่ใช่เรื่องงาน', rationale:'หลีกเลี่ยงความรับผิดชอบของ Team Lead' },
+    ],
+    correct:'C', points:5
+  },
+
+  {
+    id:8, comp:'comm', section:'comm',
+    type:'scenario',
+    tags:['Stakeholder Communication'],
+    scenario: {
+      title: 'สถานการณ์: Mall — Tenant แจ้ง Complaint เรื่อง Temperature',
+      text: 'Tenant Anchor Store (ห้างหน้าที่สุด) แจ้ง complaint อย่างเร่งด่วนว่า อุณหภูมิใน store สูงผิดปกติ กระทบยอดขาย ผู้จัดการ Tenant กำลัง escalate ไปยัง CEO ของทั้งสองฝ่าย ทีม M&E กำลังตรวจสอบหาสาเหตุอยู่ยังไม่ได้คำตอบ',
+      detail: ''
+    },
+    question: 'คุณจะสื่อสารกับ Tenant ผู้จัดการในช่วงที่ยังไม่มีคำตอบอย่างไร?',
+    options: [
+      { label:'A', text:'รอจนมีคำตอบชัดเจน 100% ก่อนติดต่อกลับ เพื่อให้ข้อมูลถูกต้อง', rationale:'เงียบเกินไปในวิกฤต — Tenant จะ escalate ต่อ' },
+      { label:'B', text:'แจ้งทันทีว่ารับทราบ กำลังดำเนินการ ให้ update ทุก 30 นาที พร้อม interim action ที่ทำได้ทันที (เช่น เปิดประตูระบาย แจก portable fan) และ commit เวลาแก้ไข', rationale:'Crisis Communication — Acknowledge, Act, Update — แม้ยังไม่มีคำตอบสมบูรณ์' },
+      { label:'C', text:'ส่ง email อธิบาย technical detail ทั้งหมดที่รู้ เพื่อแสดงว่ากำลังพยายาม', rationale:'Technical overload — Tenant ต้องการ action ไม่ใช่ explanation' },
+      { label:'D', text:'โทรหา Tenant บอกว่าเป็นปัญหาของ Chiller supplier ไม่ใช่ความรับผิดชอบของ FM', rationale:'Blame shifting ทำลาย Relationship' },
+    ],
+    correct:'B', points:5
+  },
+
+  {
+    id:9, comp:'comm', section:'comm',
+    type:'theory',
+    tags:['Feedback — SBI Model'],
+    question: 'คุณต้องการ feedback พนักงาน Housekeeping ที่มักทำงานรวดเร็วแต่คุณภาพไม่ผ่าน SOP รูปแบบ feedback ใดมีประสิทธิภาพที่สุด?',
+    options: [
+      { label:'A', text:'"คุณทำงานเร็วแต่ไม่ละเอียด ต้องปรับปรุง" (General Statement)', rationale:'ไม่เฉพาะเจาะจง ไม่มี behavior reference' },
+      { label:'B', text:'"ตอนเช้าวันจันทร์ที่ผ่านมา (S) คุณทำความสะอาด Restroom Zone A เสร็จใน 8 นาที แต่พบ residue ใต้ lavatory 3 จุดซึ่งไม่ผ่าน SOP Checklist (B) ทำให้ต้องส่งทีมกลับไปซ่อม เพิ่มเวลา 20 นาที (I)" พร้อมถามว่า "คุณมองเห็นปัญหาตรงไหนบ้าง?"', rationale:'SBI Model — Situation, Behavior, Impact — เฉพาะเจาะจงและมุ่งพัฒนา' },
+      { label:'C', text:'พูดถึงพฤติกรรมนี้ในที่ประชุมทีม เพื่อให้ทุกคนได้เรียนรู้', rationale:'Feedback เชิงลบไม่ควรทำต่อหน้าทีมครั้งแรก' },
+      { label:'D', text:'รอ Performance Review รายไตรมาสก่อน แล้วค่อยรวม feedback ทั้งหมด', rationale:'Delayed feedback สูญเสียความเชื่อมโยงกับพฤติกรรม' },
+    ],
+    correct:'B', points:4
+  },
+
+  {
+    id:10, comp:'comm', section:'comm',
+    type:'scenario',
+    tags:['Meeting Facilitation'],
+    scenario: {
+      title: 'สถานการณ์: Daily Ops Meeting — Office Tower',
+      text: 'Daily Operations Meeting ของ Office Tower มักใช้เวลา 60–90 นาที แต่ไม่ได้ action items ชัดเจน ทีมบ่นว่าเสียเวลา ผู้บริหารบ่นว่าไม่รู้ว่า issues ได้รับการแก้ไขหรือยัง',
+      detail: ''
+    },
+    question: 'คุณจะ redesign การประชุมนี้อย่างไร?',
+    options: [
+      { label:'A', text:'ยกเลิก Daily Meeting แล้วใช้ group chat แทนทั้งหมด เพื่อประหยัดเวลา', rationale:'ขาด real-time alignment ที่สำคัญใน Operations' },
+      { label:'B', text:'จำกัดเวลา 15 นาที พูดเฉพาะ Yesterday/Today/Blockers ห้ามพูดนอกเรื่อง ทุก issue ที่ต้องใช้เวลา > 2 นาทีให้ park แล้ว schedule แยก พร้อม owner และ due date ทุก action', rationale:'Daily Standup แบบ Agile — focused, time-boxed, action-oriented' },
+      { label:'C', text:'เพิ่มเวลาเป็น 2 ชั่วโมง เพื่อให้ทุกเรื่องได้รับการพูดถึงอย่างละเอียด', rationale:'เพิ่มปัญหาแทนที่จะแก้' },
+      { label:'D', text:'ให้แต่ละแผนกส่ง report มาก่อน แล้วผู้บริหารอ่านเองแทนการประชุม', rationale:'ไม่สร้าง shared situational awareness และ real-time problem solving' },
+    ],
+    correct:'B', points:4
+  },
+
+  {
+    id:11, comp:'comm', section:'comm',
+    type:'scenario',
+    tags:['Cross-functional Communication'],
+    scenario: {
+      title: 'สถานการณ์: Mall — ขัดแย้งระหว่าง FM กับ Leasing',
+      text: 'ทีม Leasing ตกลงกับ New Tenant ว่า FM จะจัดหา Fit-out Support โดยไม่แจ้ง FM ล่วงหน้า ทีม FM ไม่มี resource และ budget สำหรับงานนี้ Tenant มี move-in date ใน 2 สัปดาห์',
+      detail: ''
+    },
+    question: 'คุณจะจัดการสถานการณ์ข้ามแผนกนี้อย่างไร?',
+    options: [
+      { label:'A', text:'ปฏิเสธ Leasing โดยตรงว่า FM ไม่รับผิดชอบ Tenant ใหม่ต้องติดต่อ Leasing', rationale:'Tenant ได้รับผลกระทบจากความขัดแย้งภายใน' },
+      { label:'B', text:'รับงานทำโดยไม่มี resource และ budget เพื่อรักษาสัมพันธ์กับ Leasing', rationale:'สร้างปัญหาคุณภาพและเผาไหม้ทีม' },
+      { label:'C', text:'ประสาน Leasing ทันที เพื่อเข้าใจ scope จริง จากนั้นร่วมกัน present ต่อ Property Manager ว่าต้องการ resource อะไร และเสนอ SLA ที่ทำได้จริงให้ Tenant', rationale:'Collaborative problem-solving ข้ามแผนก — ไม่ปล่อยให้ Tenant รับผลกระทบ' },
+      { label:'D', text:'แจ้ง HR ว่า Leasing ทำ process ผิดพลาด เพื่อให้มีการลงโทษ', rationale:'สร้างความขัดแย้งแทนที่จะแก้ปัญหาให้ Tenant' },
+    ],
+    correct:'C', points:5
+  },
+
+  {
+    id:12, comp:'comm', section:'comm',
+    type:'theory',
+    tags:['Active Listening'],
+    question: 'สมาชิกทีมมาบอกว่า "รู้สึกไม่ได้รับความยุติธรรมในการแบ่งงาน" คุณตอบสนองอย่างไรเป็นอันดับแรก?',
+    options: [
+      { label:'A', text:'อธิบายทันทีว่าการแบ่งงานของคุณยุติธรรมอย่างไร เพราะมีข้อมูลครบ', rationale:'ป้องกันตัวก่อนฟัง — ปิดช่องทาง trust' },
+      { label:'B', text:'ถามรายละเอียด สะท้อนสิ่งที่ได้ยิน ก่อนค่อยอธิบายมุมมองของคุณ: "ฟังดูเหมือนคุณรู้สึกว่างาน X หนักกว่าคนอื่น ถูกไหม?"', rationale:'Active Listening — Paraphrase & Validate ก่อน ทำให้คนเปิดใจรับข้อมูลมากขึ้น' },
+      { label:'C', text:'บอกว่าจะพิจารณาใหม่ เพื่อให้เขา/เธอรู้สึกดีขึ้น', rationale:'Promise ที่ไม่มีข้อมูล — สร้าง expectation ผิด' },
+      { label:'D', text:'ขอให้ส่งเรื่องเป็นลายลักษณ์อักษรก่อน แล้วค่อยนัด review', rationale:'ทำให้พนักงานรู้สึกถูกผลักออกไป' },
+    ],
+    correct:'B', points:4
+  },
+
+  /* ─── SECTION 3: Decision Making & Crisis ─── */
+  {
+    id:13, comp:'decision', section:'decision',
+    type:'scenario',
+    tags:['RACI Matrix', 'Decision Rights'],
+    scenario: {
+      title: 'สถานการณ์: Office Tower — Emergency Lift Shutdown',
+      text: 'วันจันทร์ 8:45 น. ลิฟต์โดยสาร 2 ใน 4 ตัวของ Office Tower หยุดทำงานกะทันหัน Technician วินิจฉัยว่าต้องเปลี่ยน Safety Relay ราคา 85,000 บาท (นอก Budget) ใช้เวลา 6 ชั่วโมง ในขณะที่ Tenant กำลัง queue ยาวที่ชั้น 1',
+      detail: 'RACI: งาน Emergency Repair ใน Building ส่วนใหญ่กำหนดให้ Team Lead มี Decision Right ไม่เกิน 50,000 บาท ส่วน 50,001+ ต้องรออนุมัติ Property Manager'
+    },
+    question: 'คุณจะดำเนินการอย่างไร?',
+    options: [
+      { label:'A', text:'รอ Property Manager อนุมัติก่อน ถ้าเขาไม่ได้รับสาย ก็รอต่อไป เพราะ Budget เกิน Authority', rationale:'Tenant ได้รับผลกระทบรุนแรง — ต้องมี escalation path' },
+      { label:'B', text:'อนุมัติงานซ่อมทันที เพราะ Emergency แล้ว report ทีหลัง', rationale:'เกิน Authority โดยไม่มี escalation — สร้างปัญหา Governance' },
+      { label:'C', text:'Contact Property Manager พร้อมกับ activate interim measure (จัดคนช่วย manage queue, แจ้ง Tenant ผ่าน app) เพื่อ mitigate impact ระหว่างรออนุมัติ และ brief ครบ: problem, impact, solution, cost, time — ขอ approval ใน 15 นาที', rationale:'ถูกต้องทั้ง RACI และ Crisis Management — Act + Escalate ไปพร้อมกัน' },
+      { label:'D', text:'แจ้ง Tenant ว่าลิฟต์เสียและไม่รู้ว่าจะซ่อมเสร็จเมื่อไหร่ รอ Property Manager ก่อน', rationale:'ขาด interim action และ transparency ที่เพียงพอ' },
+    ],
+    correct:'C', points:5
+  },
+
+  {
+    id:14, comp:'decision', section:'decision',
+    type:'scenario',
+    tags:['Risk Matrix', 'Prioritization'],
+    scenario: {
+      title: 'สถานการณ์: Mall — 4 งานเร่งด่วนพร้อมกัน',
+      text: 'วันเสาร์ซึ่งเป็นวัน peak มี 4 เรื่องเข้ามาพร้อมกัน: (1) น้ำรั่วเพดานบริเวณ Food Court (2) AC Main Zone เสีย — อุณหภูมิสูงขึ้น (3) ไฟ Parking ดับ 1 โซน (4) ห้องน้ำหญิงชั้น 3 สกปรกมากมี complaint จาก Tenant',
+      detail: 'Risk Matrix: ประเมินตาม Severity (ความรุนแรง) × Probability of Escalation (ความเป็นไปได้ที่จะรุนแรงขึ้น)'
+    },
+    question: 'คุณจะจัดลำดับความสำคัญอย่างไร (เรียงจากสำคัญที่สุด)?',
+    options: [
+      { label:'A', text:'1.น้ำรั่ว → 2.AC เสีย → 3.ไฟ Parking → 4.ห้องน้ำสกปรก', rationale:'น้ำรั่วต้องดูก่อน แต่ AC ที่กระทบ safety อาจสำคัญกว่าในหลายกรณี' },
+      { label:'B', text:'1.AC เสีย (Life Safety/กระทบ health ลูกค้าทั้ง Mall) → 2.น้ำรั่ว (escalation สูง — fire/structural risk) → 3.ไฟ Parking (safety ลูกค้า) → 4.ห้องน้ำ (ความไม่สะดวก)', rationale:'Risk Matrix: AC ที่อุณหภูมิสูงในพื้นที่คนหนาแน่นมี Life Safety risk ที่สุด ตามด้วย escalation risk ของน้ำรั่ว' },
+      { label:'C', text:'1.ห้องน้ำ (complaint มาแล้ว) → 2.ไฟ Parking → 3.น้ำรั่ว → 4.AC', rationale:'ตอบสนอง complaint แต่ไม่ใช้ risk-based prioritization' },
+      { label:'D', text:'ส่งทีมทำ 4 งานพร้อมกันโดยไม่จัดลำดับ เพราะเร่งด่วนทั้งหมด', rationale:'Spreading resources ทำให้ไม่มีงานใดได้รับการแก้ไขอย่างเต็มที่' },
+    ],
+    correct:'B', points:5
+  },
+
+  {
+    id:15, comp:'decision', section:'decision',
+    type:'scenario',
+    tags:['Ambiguity & Data'],
+    scenario: {
+      title: 'สถานการณ์: Office Building — ประเมิน Vendor ใหม่',
+      text: 'สัญญา Cleaning Service กำลังจะหมด มี Vendor ใหม่เสนอราคาต่ำกว่า 20% แต่ยังไม่มี Track Record ใน Grade A Office Building ทีมบางส่วนอยากเปลี่ยน บางส่วนไม่อยาก คุณต้องตัดสินใจใน 1 สัปดาห์',
+      detail: ''
+    },
+    question: 'กระบวนการตัดสินใจที่เหมาะสมที่สุดคืออะไร?',
+    options: [
+      { label:'A', text:'เลือก Vendor ใหม่ เพราะประหยัดได้ 20% ซึ่งช่วย Budget แน่นอน', rationale:'ราคาเป็นปัจจัยเดียว ไม่มี due diligence' },
+      { label:'B', text:'ต่อสัญญา Vendor เดิม เพราะความเสี่ยงของ Vendor ใหม่ไม่คุ้ม', rationale:'ไม่มีการประเมินจริง ตัดสินจาก risk aversion อย่างเดียว' },
+      { label:'C', text:'กำหนด Evaluation Criteria (ก่อนดูข้อเสนอ): คุณภาพงาน, SLA, reference, training system, backup plan จากนั้น site visit ลูกค้าของ Vendor ใหม่ ทำ scorecard และเสนอผลต่อ Property Manager พร้อม recommendation', rationale:'Structured Decision Making — criteria-first ลด bias และมี transparency' },
+      { label:'D', text:'ให้ทีม vote เพื่อกระจายความรับผิดชอบ', rationale:'Decision accountability ต้องอยู่ที่ Lead ไม่ใช่ collective vote ที่ไม่มีโครงสร้าง' },
+    ],
+    correct:'C', points:5
+  },
+
+  /* ─── SECTION 4: Coaching & Development ─── */
+  {
+    id:16, comp:'coaching', section:'coaching',
+    type:'scenario',
+    tags:['GROW Model'],
+    scenario: {
+      title: 'สถานการณ์: Office Building — Technician ขอ advice เรื่อง career',
+      text: 'Technician อาวุโส 5 ปีในทีมมาปรึกษาว่าอยากเติบโต แต่ไม่รู้จะทำอะไรก่อน เขามีทักษะ technical ดีมาก แต่ยังขาดทักษะ communication และ report writing ที่จำเป็นสำหรับ Senior role',
+      detail: 'GROW Model: Goal → Reality → Options → Will/Way Forward'
+    },
+    question: 'คุณจะใช้ GROW Model โค้ชเขาอย่างไร?',
+    options: [
+      { label:'A', text:'บอกตรงๆ ว่าเขาต้องไป enroll course communication และ business writing ทันที เพราะนั่นคือ gap ที่เห็นชัด', rationale:'ข้าม Goal และ Reality — เป็น directing ไม่ใช่ coaching' },
+      { label:'B', text:'เริ่มจาก Goal: "คุณอยากเป็นอะไรใน 2 ปี?" → Reality: "ตอนนี้ทำได้ดีด้านไหน อะไรที่คิดว่ายังต้องพัฒนา?" → Options: "มีวิธีอะไรบ้างที่จะปิด gap นี้?" → Will: "คุณจะเริ่มทำอะไรภายในเดือนนี้?"', rationale:'GROW Model ครบถ้วน — ให้ผู้รับเป็นเจ้าของแผนพัฒนาตัวเอง' },
+      { label:'C', text:'ส่งไปหา HR เพื่อทำ IDP เพราะเป็นหน้าที่ของ HR', rationale:'Team Lead มีบทบาทหลักใน career development ของทีม' },
+      { label:'D', text:'บอกว่าตอนนี้ยังไม่มีตำแหน่ง Senior ว่าง ให้รอก่อน แล้วค่อยคุยกัน', rationale:'ไม่ตอบสนองต่อ development need ที่มีอยู่ตอนนี้' },
+    ],
+    correct:'B', points:5
+  },
+
+  {
+    id:17, comp:'coaching', section:'coaching',
+    type:'theory',
+    tags:['70-20-10 Learning Model'],
+    question: 'ตามหลัก 70-20-10 Learning Model (Lombardo & Eichinger) วิธีใดที่มีประสิทธิภาพสูงสุดในการพัฒนาทักษะ Facility Management ของทีม?',
+    options: [
+      { label:'A', text:'ส่งพนักงานเข้า Training หลักสูตร FM ที่มีชื่อเสียง 40 ชั่วโมง (Formal Learning 100%)', rationale:'Formal learning คิดเป็นเพียง 10% ของ effective development' },
+      { label:'B', text:'70% มาจากการทำงานจริง (stretch assignments, shadowing, leading projects) + 20% จาก coaching, mentoring, peer feedback + 10% จาก formal training', rationale:'70-20-10 — การเรียนรู้ส่วนใหญ่เกิดจากประสบการณ์จริง ไม่ใช่ classroom' },
+      { label:'C', text:'ให้อ่าน manual และ SOP ทั้งหมดก่อน แล้วค่อยลงมือทำ', rationale:'การอ่านอย่างเดียวไม่ transfer ไปสู่ competence' },
+      { label:'D', text:'คู่ขนาน Training ออนไลน์ทุกวัน 1 ชั่วโมง ควบกับงานปกติ', rationale:'ไม่ได้ใช้ on-the-job experience อย่างเต็มประสิทธิภาพ' },
+    ],
+    correct:'B', points:4
+  },
+
+  {
+    id:18, comp:'coaching', section:'coaching',
+    type:'scenario',
+    tags:['Stretch Assignment'],
+    scenario: {
+      title: 'สถานการณ์: Retail Mall — พนักงานดาวเด่น',
+      text: 'Operations Coordinator ในทีมมีผลงานดีเยี่ยมต่อเนื่อง 1 ปี พร้อมรับความรับผิดชอบเพิ่ม แต่ยังไม่เคยบริหารโปรเจกต์ใหญ่ กำลังจะมีโปรเจกต์ Annual Mall Renovation (งบ 3 ล้าน, 2 เดือน) ซึ่งเป็นโอกาสดีแต่มีความเสี่ยง',
+      detail: '70-20-10: Stretch Assignment คือ on-the-job development ที่ทรงพลังที่สุด'
+    },
+    question: 'คุณจะใช้โอกาสนี้พัฒนาเขา/เธออย่างไร?',
+    options: [
+      { label:'A', text:'ให้ manage โปรเจกต์คนเดียวทั้งหมด เพื่อสร้างความมั่นใจสูงสุด', rationale:'Overstretch โดยไม่มี safety net — เสี่ยงสูงทั้งโปรเจกต์และคนพัฒนา' },
+      { label:'B', text:'ยังไม่ให้โอกาสนี้ รอโปรเจกต์เล็กกว่าก่อน', rationale:'ไม่ใช้ Stretch Assignment ที่เหมาะสม — คนพัฒนาช้า' },
+      { label:'C', text:'มอบหมายให้ Lead โปรเจกต์ โดยมีคุณ co-lead และ debrief รายสัปดาห์ กำหนด checkpoint ที่ชัดเจน และเตรียม fallback plan', rationale:'Stretch Assignment ที่มี scaffolding — ท้าทายพอ มี support เพียงพอ' },
+      { label:'D', text:'ให้เป็นเพียง assistant ของ Senior FM ในโปรเจกต์นี้ เพื่อเรียนรู้ก่อน', rationale:'ไม่เป็น stretch — ไม่ต่างจากงานปกติมากพอ' },
+    ],
+    correct:'C', points:5
+  },
+
+  {
+    id:19, comp:'coaching', section:'coaching',
+    type:'scenario',
+    tags:['Underperformer Coaching'],
+    scenario: {
+      title: 'สถานการณ์: Office Tower — พนักงาน Housekeeping ผลงานต่ำ',
+      text: 'พนักงาน Housekeeping คนหนึ่งมี Audit Score ต่ำกว่า benchmark ต่อเนื่อง 3 เดือน คุณ coach ไปแล้ว 2 ครั้ง แต่ยังไม่เห็นการเปลี่ยนแปลง เขาบอกว่าเข้าใจดีและจะพยายาม',
+      detail: ''
+    },
+    question: 'ขั้นตอนต่อไปที่เหมาะสมที่สุดคืออะไร?',
+    options: [
+      { label:'A', text:'Coach ต่อเนื่องไปเรื่อยๆ อีก 6 เดือน เพราะการเปลี่ยนแปลงต้องใช้เวลา', rationale:'ไม่มี accountability — ไม่ยุติธรรมกับทีมที่เหลือ' },
+      { label:'B', text:'เปลี่ยนวิธี — ทำ Formal PIP ที่มี specific targets, timeline, support resources และ consequence ที่ชัดเจน บันทึกทุก session อย่างเป็นทางการ', rationale:'เมื่อ informal coaching ไม่เพียงพอ PIP คือ next step ที่มีโครงสร้างและยุติธรรม' },
+      { label:'C', text:'ไล่ออกทันที เพราะ coach ไปแล้ว 2 ครั้งแต่ไม่ดีขึ้น', rationale:'ข้ามขั้นตอน — ไม่มี formal process และ documented evidence เพียงพอ' },
+      { label:'D', text:'ย้ายไปแผนกอื่นที่ไม่ต้องการ Audit score สูง', rationale:'ย้ายปัญหา ไม่แก้ปัญหา' },
+    ],
+    correct:'B', points:5
+  },
+
+  {
+    id:20, comp:'coaching', section:'coaching',
+    type:'theory',
+    tags:['Coaching vs Managing'],
+    question: 'สถานการณ์ใดที่ควรใช้ "Coaching Approach" แทน "Directing Approach" ใน Property Management Team?',
+    options: [
+      { label:'A', text:'พนักงานใหม่ยังไม่รู้ขั้นตอน Emergency Response Procedure ของอาคาร', rationale:'ความปลอดภัยและ SOP ใหม่ต้องการ Directing ที่ชัดเจน ไม่ใช่ Coaching' },
+      { label:'B', text:'Technician มีทักษะดีแต่ไม่กล้า initiative เสนอ improvement ใหม่ๆ ให้ทีม', rationale:'ทักษะมีแล้ว ขาดแต่ confidence และ autonomy — Coaching เพิ่ม self-efficacy ได้' },
+      { label:'C', text:'มี Fire Alarm ดังและต้องการให้ทีม evacuate ทันที', rationale:'Crisis ต้องการ Directing ไม่ใช่ Coaching' },
+      { label:'D', text:'พนักงานทำ SOP ผิดซ้ำๆ และกระทบ safety', rationale:'ต้องการ Direct correction ที่ชัดเจนก่อน ค่อย coach เรื่อง understanding' },
+    ],
+    correct:'B', points:4
+  },
+];
+
+/* ══════════════════════════════════════════
+   SECTION CONFIG
+══════════════════════════════════════════ */
+const SECTIONS = {
+  people: { icon:'🏢', title:'People & Team Leadership', sub:'การนำทีมและบริหารคน', framework:'Situational Leadership II · 5 Dysfunctions' },
+  comm:   { icon:'📢', title:'Communication & Stakeholders', sub:'การสื่อสารและจัดการผู้มีส่วนได้ส่วนเสีย', framework:'Radical Candor · Fierce Conversations' },
+  decision: { icon:'⚖️', title:'Decision Making & Crisis', sub:'การตัดสินใจและรับมือวิกฤต', framework:'RACI Matrix · Risk Matrix' },
+  coaching: { icon:'🌱', title:'Coaching & Development', sub:'การโค้ชและพัฒนาทีม', framework:'GROW Model · 70-20-10 Learning' },
+};
+
+const answers = {};
+const TOTAL = QUESTIONS.length;
+const MAX_POINTS = QUESTIONS.reduce((s,q)=>s+q.points,0);
+
+/* ══════════════════════════════════════════
+   BUILD QUIZ
+══════════════════════════════════════════ */
+function startQuiz(){
+  document.getElementById('intro-page').style.display='none';
+  document.getElementById('quiz-page').style.display='block';
+  buildQuiz();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function buildQuiz(){
+  const body = document.getElementById('quiz-body');
+  let html = '';
+  let lastSection = null;
+
+  QUESTIONS.forEach((q, idx) => {
+    if(q.section !== lastSection){
+      const s = SECTIONS[q.section];
+      html += `<div class="section-divider">
+        <div class="sd-line"></div>
+        <div class="sd-inner">
+          <span class="sd-icon">${s.icon}</span>
+          <div>
+            <div class="sd-title">${s.title}</div>
+          </div>
+          <span class="sd-framework">${s.framework}</span>
+        </div>
+        <div class="sd-line"></div>
+      </div>`;
+      lastSection = q.section;
+    }
+
+    const tagHTML = q.tags.map(t => `<span class="q-tag tag-theory">${t}</span>`).join('');
+    const typeTag = `<span class="q-tag tag-scenario">${q.type === 'scenario' ? 'สถานการณ์จริง' : 'หลักวิชาการ'}</span>`;
+
+    let scenarioHTML = '';
+    if(q.scenario){
+      scenarioHTML = `<div class="scenario-box">
+        <div class="scenario-label">📍 ${q.scenario.title}</div>
+        <div class="scenario-text">${q.scenario.text}</div>
+        ${q.scenario.detail ? `<div class="scenario-detail">💡 ${q.scenario.detail}</div>` : ''}
+      </div>`;
+    }
+
+    const fwHint = q.tags[0] ? `<div class="fw-hint"><span class="fw-hint-icon">📚</span><span class="fw-hint-text">Framework: <strong>${q.tags.join(' · ')}</strong></span></div>` : '';
+
+    let optsHTML = q.options.map(o => `
+      <label class="opt" id="opt-${q.id}-${o.label}">
+        <input type="radio" name="q${q.id}" value="${o.label}">
+        <div class="opt-radio"></div>
+        <span class="opt-label">${o.label}</span>
+        <div class="opt-body">
+          <div class="opt-text">${o.text}</div>
+        </div>
+      </label>`).join('');
+
+    html += `<div class="q-card" id="qcard-${q.id}">
+      <div class="q-meta">
+        <span class="q-num">ข้อที่ ${idx+1} / ${TOTAL} · ${q.points} คะแนน</span>
+        <div class="q-tags">${typeTag}${tagHTML}</div>
+      </div>
+      ${scenarioHTML}
+      ${fwHint}
+      <div class="q-text">${q.question}</div>
+      <div class="options">${optsHTML}</div>
+    </div>`;
+  });
+
+  body.innerHTML = html;
+
+  // Attach listeners
+  QUESTIONS.forEach(q => {
+    q.options.forEach(o => {
+      const el = document.getElementById(`opt-${q.id}-${o.label}`);
+      if(el) el.addEventListener('click', () => selectOpt(q.id, o.label));
+    });
+  });
+}
+
+function selectOpt(qid, val){
+  // Deselect all
+  QUESTIONS.find(q=>q.id===qid).options.forEach(o => {
+    document.getElementById(`opt-${qid}-${o.label}`)?.classList.remove('selected');
+  });
+  document.getElementById(`opt-${qid}-${val}`)?.classList.add('selected');
+  document.getElementById(`qcard-${qid}`)?.classList.add('answered');
+  answers[qid] = val;
+  updateProgress();
+}
+
+function updateProgress(){
+  const done = Object.keys(answers).length;
+  const pct = Math.round(done/TOTAL*100);
+  document.getElementById('topbar-fill').style.width = pct+'%';
+  document.getElementById('topbar-label').textContent = `${done} / ${TOTAL} ข้อ`;
+  document.getElementById('topbar-pct').textContent = pct+'%';
+}
+
+/* ══════════════════════════════════════════
+   SUBMIT
+══════════════════════════════════════════ */
+function submitQuiz(){
+  const unanswered = QUESTIONS.filter(q => !answers[q.id]);
+  if(unanswered.length > 0){
+    const w = document.getElementById('warn-msg');
+    w.style.display='block';
+    w.innerHTML = `⚠ ยังไม่ได้ตอบ ${unanswered.length} ข้อ (ข้อ ${unanswered.map(q=>q.id).join(', ')}) กรุณาตอบให้ครบก่อนส่ง`;
+    document.querySelector('.submit-wrap').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+
+  // Calculate
+  let totalScore = 0;
+  const compScores = { people:{got:0,max:0}, comm:{got:0,max:0}, decision:{got:0,max:0}, coaching:{got:0,max:0} };
+
+  QUESTIONS.forEach(q => {
+    const correct = answers[q.id] === q.correct;
+    if(correct) totalScore += q.points;
+    compScores[q.comp].max += q.points;
+    if(correct) compScores[q.comp].got += q.points;
+  });
+
+  const pctTotal = Math.round(totalScore/MAX_POINTS*100);
+  const compPct = {};
+  Object.keys(compScores).forEach(c => {
+    compPct[c] = Math.round(compScores[c].got/compScores[c].max*100);
+  });
+
+  showResults(totalScore, pctTotal, compScores, compPct);
+}
+
+/* ══════════════════════════════════════════
+   RESULTS
+══════════════════════════════════════════ */
+const FEEDBACK = {
+  people: {
+    strong: 'เข้าใจหลัก Situational Leadership II และสามารถปรับสไตล์การนำตาม Development Level ได้ดี มีความสามารถในการสร้าง Trust และจัดการ Dysfunctions ของทีม',
+    mid: 'มีพื้นฐานการนำทีมที่ดี แนะนำให้ศึกษา Situational Leadership® II ของ Blanchard เพิ่มเติม และฝึกการ diagnose Development Level ของสมาชิกทีมก่อน assign สไตล์',
+    weak: 'ต้องพัฒนาทักษะการบริหารคนอย่างจริงจัง โดยเฉพาะการอ่าน readiness ของทีม, การสร้าง Psychological Safety และการจัดการ Accountability'
+  },
+  comm: {
+    strong: 'สื่อสารได้อย่างมีประสิทธิภาพกับทุก stakeholder ใช้ SBI Feedback ได้ถูกต้อง และจัดการ cross-functional conflict ได้ดี',
+    mid: 'ทักษะสื่อสารปานกลาง ควรพัฒนา Radical Candor (Care Personally + Challenge Directly) และฝึก SBI Model สำหรับการ feedback เพื่อให้มีผลในทางปฏิบัติมากขึ้น',
+    weak: 'ต้องพัฒนาทักษะการสื่อสารอย่างเร่งด่วน โดยเฉพาะ Crisis Communication, Active Listening และการ manage up อย่างมีข้อมูล'
+  },
+  decision: {
+    strong: 'ตัดสินใจโดยใช้ข้อมูลและกรอบที่มีโครงสร้าง เข้าใจ RACI และ Decision Rights ใช้ Risk Matrix ในการจัดลำดับความสำคัญได้ถูกต้อง',
+    mid: 'มีความสามารถตัดสินใจพื้นฐาน แนะนำให้ฝึก Risk Matrix สำหรับการจัดลำดับความสำคัญ และทำความเข้าใจ Decision Rights ใน organization ของตัวเองให้ชัดเจน',
+    weak: 'ต้องพัฒนากรอบการตัดสินใจอย่างเร่งด่วน โดยเฉพาะการตัดสินใจใน crisis, การใช้ข้อมูลแทน intuition และการเข้าใจ RACI/Authority matrix'
+  },
+  coaching: {
+    strong: 'เป็น coach ที่มีประสิทธิภาพ ใช้ GROW Model ได้ถูกต้อง เข้าใจ 70-20-10 และออกแบบ Stretch Assignment ที่มี scaffolding ที่เหมาะสม',
+    mid: 'มีทักษะ coaching เบื้องต้น แนะนำให้ฝึก GROW Model ให้ชำนาญกว่านี้ และเรียนรู้วิธีออกแบบ on-the-job development ตาม 70-20-10',
+    weak: 'ต้องพัฒนาทักษะ coaching และ people development อย่างจริงจัง เริ่มจาก GROW Model และการแยกแยะว่าเมื่อไหร่ควร coach เมื่อไหร่ควร direct'
+  }
+};
+
+const INTERVIEW_QS_BY_LEVEL = {
+  strong: [
+    { q: 'บอกตัวอย่างที่คุณต้องปรับสไตล์การนำทีมตาม context ที่แตกต่างกัน ผลลัพธ์เป็นอย่างไร?', focus: 'Situational Leadership — Adaptability' },
+    { q: 'คุณเคยจัดการ stakeholder ที่มี conflicting interest ใน Property Management อย่างไร?', focus: 'Stakeholder Management — Negotiation' },
+    { q: 'เล่าถึงการตัดสินใจที่ยากที่สุดในช่วงวิกฤตที่คุณเผชิญ คุณใช้กรอบอะไรในการตัดสินใจ?', focus: 'Decision Making under Pressure' },
+  ],
+  mid: [
+    { q: 'ถ้าสมาชิกทีมมี performance ต่ำกว่า KPI คุณจะ diagnose ปัญหาและ approach อย่างไร?', focus: 'Will vs Skill Diagnosis — Coaching' },
+    { q: 'คุณจะอธิบาย Emergency Maintenance issue ให้ Tenant ที่ไม่มีพื้นฐาน technical เข้าใจได้อย่างไร?', focus: 'Non-technical Communication' },
+    { q: 'เล่าถึงครั้งที่คุณต้องตัดสินใจโดยมีข้อมูลไม่ครบ ผลลัพธ์และ learning คืออะไร?', focus: 'Ambiguity Tolerance — Learning Agility' },
+  ],
+  develop: [
+    { q: 'ถ้าคุณได้รับมอบหมายทีมใหม่ทั้งทีม สิ่งแรกที่จะทำใน 30 วันแรกคืออะไร?', focus: 'Onboarding Leadership — Priority Setting' },
+    { q: 'คุณคิดว่าการเป็น Team Lead แตกต่างจาก Senior Individual Contributor อย่างไร?', focus: 'Leadership Mindset Transition' },
+    { q: 'ถ้ามีสถานการณ์ฉุกเฉินเกิดขึ้นในอาคาร คุณจะตัดสินใจและสื่อสารอย่างไรในชั่วโมงแรก?', focus: 'Crisis Protocol — Communication' },
+  ]
+};
+
+function showResults(totalScore, pctTotal, compScores, compPct){
+  document.getElementById('quiz-page').style.display='none';
+  const rp = document.getElementById('results-page');
+  rp.style.display='block';
+
+  // Verdict
+  let verdict, verdictClass, summaryText;
+  if(pctTotal >= 75){
+    verdict = '✦ แนะนำให้โปรโมท'; verdictClass = 'vd-pass';
+    summaryText = `ผู้สมัครแสดงความเข้าใจหลักวิชาการ Leadership ในระดับที่พร้อมรับตำแหน่ง Team Lead ใน Property Management โดยเฉพาะการประยุกต์ใช้ Situational Leadership, GROW Model และ Risk-based Decision Making ในบริบทจริงของ Building Operations`;
+  } else if(pctTotal >= 55){
+    verdict = '◈ ควรพัฒนาก่อนโปรโมท'; verdictClass = 'vd-consider';
+    summaryText = `ผู้สมัครมีความเข้าใจพื้นฐานที่ดี แต่ยังมี gap ในบางด้านที่สำคัญ แนะนำให้วาง Development Plan 3–6 เดือน พร้อม Mentoring จาก Senior Manager ก่อนรับตำแหน่ง Team Lead`;
+  } else {
+    verdict = '○ ต้องพัฒนาอีกมาก'; verdictClass = 'vd-develop';
+    summaryText = `ผู้สมัครยังต้องพัฒนาทักษะ Leadership อีกมากก่อนที่จะพร้อมรับตำแหน่ง Team Lead แนะนำให้วาง IDP 6–12 เดือน โดยเน้นการเรียนรู้จากงานจริงควบคู่กับ Formal Coaching`;
+  }
+
+  // Score ring
+  const deg = Math.round(pctTotal * 3.6);
+
+  // Build HTML
+  let breakdown = '';
+  const compInfo = {
+    people: { icon:'🏢', name:'People & Team Leadership', fw:'Situational Leadership II' },
+    comm:   { icon:'📢', name:'Communication & Stakeholders', fw:'Radical Candor' },
+    decision: { icon:'⚖️', name:'Decision Making & Crisis', fw:'RACI Matrix · Risk Matrix' },
+    coaching: { icon:'🌱', name:'Coaching & Development', fw:'GROW Model · 70-20-10' },
+  };
+
+  Object.keys(compInfo).forEach(c => {
+    const p = compPct[c];
+    const lvl = p >= 75 ? 'strong' : p >= 55 ? 'mid' : 'weak';
+    const lvlLabel = lvl === 'strong' ? 'Proficient' : lvl === 'mid' ? 'Developing' : 'Needs Work';
+    const lvlClass = `lvl-${lvl}`;
+    const fillClass = `fill-${lvl}`;
+    const fb = FEEDBACK[c][lvl];
+    const ci = compInfo[c];
+    breakdown += `<div class="bd-card">
+      <div class="bd-header">
+        <div class="bd-title-wrap">
+          <div class="bd-icon">${ci.icon}</div>
+          <div class="bd-name">${ci.name}</div>
+          <div class="bd-framework">${ci.fw}</div>
+        </div>
+        <div class="bd-score">${compScores[c].got}<span>/${compScores[c].max}</span></div>
+      </div>
+      <div class="bd-track"><div class="bd-fill ${fillClass}" id="bdf-${c}"></div></div>
+      <div class="bd-level ${lvlClass}">${lvlLabel} — ${p}%</div>
+      <div class="bd-feedback">${fb}</div>
+    </div>`;
+  });
+
+  // Dev plan
+  const sorted = Object.keys(compPct).sort((a,b)=>compPct[a]-compPct[b]);
+  let devItems = '';
+  sorted.forEach(c => {
+    const p = compPct[c];
+    const ci = compInfo[c];
+    if(p >= 75){
+      devItems += `<div class="dev-item"><div class="dev-marker marker-strength">⭐</div><div class="dev-content"><div class="dev-label">${ci.icon} ${ci.name} — จุดแข็ง (${p}%)</div><div class="dev-desc">ต่อยอดโดยเป็น Peer Coach ให้สมาชิกทีมคนอื่น และรับ Stretch Assignment ในระดับที่สูงขึ้น</div><div class="dev-action">→ ขอ Shadow ผู้บริหารระดับ Senior Manager ใน 3 เดือนข้างหน้า</div></div></div>`;
+    } else if(p >= 55){
+      devItems += `<div class="dev-item"><div class="dev-marker marker-develop">📌</div><div class="dev-content"><div class="dev-label">${ci.icon} ${ci.name} — พัฒนาต่อเนื่อง (${p}%)</div><div class="dev-desc">กำหนด specific skill gap และออกแบบ on-the-job practice ตาม 70-20-10</div><div class="dev-action">→ ขอ Mentoring จาก Senior FM Lead 2x/เดือน + อ่าน book ที่เกี่ยวข้อง</div></div></div>`;
+    } else {
+      devItems += `<div class="dev-item"><div class="dev-marker marker-critical">🔧</div><div class="dev-content"><div class="dev-label">${ci.icon} ${ci.name} — ต้องพัฒนาด่วน (${p}%)</div><div class="dev-desc">วาง action plan รายเดือนที่ชัดเจน ขอ formal coaching และกำหนด milestone</div><div class="dev-action">→ Formal Training + Weekly Check-in กับหัวหน้าโดยตรง</div></div></div>`;
+    }
+  });
+
+  // Interview Qs
+  const iqLevel = pctTotal >= 75 ? 'strong' : pctTotal >= 55 ? 'mid' : 'develop';
+  const iqs = INTERVIEW_QS_BY_LEVEL[iqLevel];
+  let iqHTML = iqs.map((iq, i) => `<div class="iq-item">
+    <div class="iq-num">0${i+1}</div>
+    <div class="iq-content">
+      <div class="iq-q">${iq.q}</div>
+      <div class="iq-focus">Focus: <span>${iq.focus}</span></div>
+    </div>
+  </div>`).join('');
+
+  // stamp for print footer
+  const now = new Date();
+  const stampDate = now.toLocaleDateString('th-TH', { year:'numeric', month:'long', day:'numeric' });
+  const stampTime = now.toLocaleTimeString('th-TH', { hour:'2-digit', minute:'2-digit' });
+
+  rp.innerHTML = `
+    <div class="masthead">
+      <div class="masthead-logo">Leadership Assessment · ผลการประเมิน</div>
+      <div class="masthead-meta">Property &amp; Facility Management</div>
+    </div>
+
+    <div class="action-bar">
+      <button class="action-btn action-btn-print" onclick="doPrint()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 6 2 18 2 18 9"/>
+          <path d="M6 18H4a2 2 0 01-2-2v-5a2 2 0 012-2h16a2 2 0 012 2v5a2 2 0 01-2 2h-2"/>
+          <rect x="6" y="14" width="12" height="8"/>
+        </svg>
+        พิมพ์
+      </button>
+      <button class="action-btn action-btn-pdf" onclick="doSavePDF()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="12" y1="18" x2="12" y2="12"/>
+          <polyline points="9 15 12 18 15 15"/>
+        </svg>
+        บันทึก PDF
+      </button>
+    </div>
+
+    <div class="results-top">
+      <div>
+        <div class="rt-verdict ${verdictClass}">${verdict}</div>
+        <div class="rt-name">ผลการประเมิน<br>ภาวะผู้นำ</div>
+        <div class="rt-summary">${summaryText}</div>
+      </div>
+      <div class="score-ring-wrap">
+        <div class="score-circle" id="scoreRing">
+          <div class="score-num">${pctTotal}<span style="font-size:16px;color:#8a8278;font-family:Outfit,sans-serif;font-weight:400">%</span></div>
+        </div>
+        <div class="score-label">${totalScore} / ${MAX_POINTS} คะแนน</div>
+      </div>
+    </div>
+
+    <div class="breakdown-grid">${breakdown}</div>
+
+    <div class="devplan">
+      <div class="devplan-title">แผนพัฒนาภาวะผู้นำ</div>
+      <div class="devplan-sub">เรียงจากสิ่งที่ต้องพัฒนามากที่สุดไปน้อยที่สุด</div>
+      <div>${devItems}</div>
+    </div>
+
+    <div class="interview-box">
+      <div class="ib-title">คำถามสัมภาษณ์เชิงลึก</div>
+      <div class="ib-sub">คำถามที่แนะนำสำหรับขั้นตอน Panel Interview ถัดไป ตามระดับผลการประเมิน</div>
+      ${iqHTML}
+    </div>
+
+    <div class="retry-area">
+      <button class="retry-btn" onclick="retryTest()">↺ ทำแบบประเมินใหม่</button>
+    </div>
+
+    <div class="print-footer">
+      Leadership Competency Assessment · Property &amp; Facility Management &nbsp;|&nbsp;
+      ประเมิน ณ วันที่ ${stampDate} เวลา ${stampTime} น. &nbsp;|&nbsp;
+      เอกสารนี้จัดทำโดยฝ่าย HR เพื่อใช้ภายในองค์กรเท่านั้น
+    </div>
+  `;
+
+  rp.scrollIntoView({behavior:'smooth', block:'start'});
+
+  // Animate bars
+  setTimeout(() => {
+    Object.keys(compPct).forEach(c => {
+      const el = document.getElementById('bdf-'+c);
+      if(el) el.style.width = compPct[c]+'%';
+    });
+    // Score ring
+    const ring = document.getElementById('scoreRing');
+    if(ring) ring.style.background = `conic-gradient(#2b4c3f ${deg}deg, #ede9e1 ${deg}deg)`;
+  }, 400);
+}
+
+function retryTest(){
+  Object.keys(answers).forEach(k => delete answers[k]);
+  document.getElementById('results-page').innerHTML = '';
+  document.getElementById('results-page').style.display='none';
+  document.getElementById('quiz-page').style.display='none';
+  document.getElementById('quiz-body').innerHTML='';
+  document.getElementById('intro-page').style.display='block';
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ══════════════════════════════════════════
+   PRINT & PDF
+══════════════════════════════════════════ */
+function doPrint() {
+  window.print();
+}
+
+function doSavePDF() {
+  // Most reliable cross-browser PDF: trigger print dialog with "Save as PDF" instruction
+  showToast('📄 เลือก "Save as PDF" หรือ "Microsoft Print to PDF" ในหน้าต่างพิมพ์');
+  setTimeout(() => { window.print(); }, 700);
+}
+
+function showToast(msg) {
+  let toast = document.getElementById('globalToast');
+  if (!toast) {
+    toast = document.createElement('div');
+    toast.id = 'globalToast';
+    toast.className = 'toast';
+    document.body.appendChild(toast);
+  }
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => toast.classList.remove('show'), 3500);
+}
+</script>
+</body>
+</html>
